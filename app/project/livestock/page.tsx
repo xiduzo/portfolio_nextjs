@@ -9,6 +9,7 @@ import NextImage from 'next/image';
 import { Iphone15Pro } from '@/components/magic-ui/iphone-15-pro';
 import { Links } from '@/components/custom/links';
 import { TLDR } from '@/components/custom/tldr';
+import { CodeBlock } from '@/components/custom/code-block';
 import { JsonLd } from '@/components/seo/json-ld';
 import {
   type PortfolioProjectSeo,

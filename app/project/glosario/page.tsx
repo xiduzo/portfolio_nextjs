@@ -129,7 +129,6 @@ export default function Page() {
           height={1280}
           className='w-full max-w-2xl mx-auto mt-8'
         />
-      </Section>
         <Text>
           Every term starts as a <code>draft</code>. A scratchpad for whoever
           first noticed the word was causing confusion. When it is ready,
