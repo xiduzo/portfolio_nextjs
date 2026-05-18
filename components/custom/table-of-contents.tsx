@@ -217,7 +217,7 @@ export function TableOfContents() {
             </button>
             {mobileOpen && (
               <nav
-                className="absolute left-0 right-0 bg-background border-b border-border px-4 py-2 max-h-[60vh] overflow-y-auto"
+                className="absolute left-0 right-0 bg-background border-b border-border px-4 py-2 max-h-[60vh] overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent_0,black_2rem,black_calc(100%-3rem),transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0,black_2rem,black_calc(100%-3rem),transparent_100%)]"
                 aria-label="Table of contents"
               >
                 {tocList(true)}
