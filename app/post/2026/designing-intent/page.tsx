@@ -316,16 +316,6 @@ export default function Page() {
         <Quote type="inline">
           AI as a smarter search engine or autocomplete
         </Quote>
-        <Alert icon='CompassIcon' intent='info'>
-          <Text>
-            <strong>Use when</strong> drafting a one-off output where the cost
-            of a bad answer is low.
-          </Text>
-          <Text>
-            <strong>Avoid when</strong> the same task will repeat across a team
-            or codebase.
-          </Text>
-        </Alert>
         <Text>
           <em>Prompt engineering</em> refers to the methodology on how early interactions started to form with the release of LLMs such as ChatGPT back in <time dateTime="2022-11-01">November of 2022</time>.{" "}
           By <em>engineering</em> the <em>prompts</em>, you can better steer the output that is produced.
@@ -336,12 +326,12 @@ export default function Page() {
           You prompt, AI responds, you copy, paste and adapt the output. You are the one who <strong>validates the output</strong> and integrates everything manually.
         </Text>
         <Text>
-          This workflow works well for exploring ideas, getting unstuck, <strong>drafting</strong> pieces of text or even learning unfamiliar domains.
+          Reach for this workflow when you are <strong>drafting a one-off output</strong> and the cost of a bad answer is low — exploring ideas, getting unstuck, drafting pieces of text or even learning unfamiliar domains.{" "}
           It is (usually) very fast, has a low cognitive overhead, is easy to adopt and helps to improve your individual productivity.{" "}
           On the other hand, the context is short-lived and the quality of output heavily depends on your prompting.
         </Text>
         <Text size='sm' className='mb-8'>
-          This workflow breaks down when tasks grow larger, require shared understanding, or span multiple steps.
+          It breaks down the moment the <em>same task will repeat across a team or codebase</em>, grows larger, requires shared understanding, or spans multiple steps — that is the signal to step up a workflow.
         </Text>
         <Alert icon='BookAIcon' intent='warning'>
           <Text as="strong" className='block'>
@@ -360,15 +350,6 @@ export default function Page() {
         <Quote type="inline">
           AI as an assistant that can take multiple steps
         </Quote>
-        <Alert icon='CompassIcon' intent='info'>
-          <Text>
-            <strong>Use when</strong> the work spans several tools or steps and
-            you can verify each.
-          </Text>
-          <Text>
-            <strong>Avoid when</strong> any single bad step is irreversible.
-          </Text>
-        </Alert>
         <Text>
           <em>Agents</em> are ways to give your LLMs a bit more autonomy. Here, AI starts doing more than answering a question.{" "}
           It can plan, act, and use tools. This is where your LLM starts to get integrated in/with the tooling you already use.
@@ -378,13 +359,14 @@ export default function Page() {
           It may write code, query data, or iterate, and you review the final result.
         </Text>
         <Text>
-          This workflow works well for research and synthesis,{" "}
+          This fits when <strong>work spans several tools or steps and you can verify each one</strong> — research and synthesis,{" "}
           code scaffolding, refactoring or analysis, or tasks with a clear goal but a flexible path.{" "}
           It can handle multistep problems, reduces manual “busywork”, explore solution spaces quickly.{" "}
           This should feel more like delegating a task.
         </Text>
         <Text>
-          On the downside, intermediate reasoning and decisions are not always visible, goals and success criteria are often inferred rather than explicit and mistakes can propagate and compound quietly across steps without being noticed.
+          On the downside, intermediate reasoning and decisions are not always visible, goals and success criteria are often inferred rather than explicit and mistakes can propagate and compound quietly across steps without being noticed.{" "}
+          For that reason, keep agents away from work where <em>any single bad step is irreversible</em>.
         </Text>
         <Text size='sm' className='mb-8'>
           This workflow breaks down when there is no clear intent. Without clear <em>intent</em>, agents optimize for something — just not always the right thing.
@@ -406,16 +388,6 @@ export default function Page() {
         <Quote type="inline">
           AI as an executor of clearly defined intent
         </Quote>
-        <Alert icon='CompassIcon' intent='info'>
-          <Text>
-            <strong>Use when</strong> the task is well-bounded and you will
-            execute it more than once.
-          </Text>
-          <Text>
-            <strong>Avoid when</strong> you are still exploring what
-            &quot;done&quot; means.
-          </Text>
-        </Alert>
         <Text>
           This workflow is where AI stops being <em>&quot;just helpful&quot;</em> and starts becoming (a) reliable (team member).
         </Text>
@@ -429,7 +401,8 @@ export default function Page() {
           Specs are opinionated pieces of text, often presented in <code>Markdown</code>, and become shared artifacts. When done well, specs create a shared understanding across roles and disciplines. Ambiguity is no longer hidden inside prompts or intermediate steps, but surfaced early and made discussable. Both between humans, and between humans and AI.
         </Text>
         <Text>
-          This works well where correctness matters more than speed and in cross-team/cross-discipline collaboration settings. Creating a shared understanding between humans and AI where ambiguity surfaces early. Outputs are more consistent, and are easier to review and iterate on.
+          This fits when <strong>the task is well-bounded and you will execute it more than once</strong> — correctness matters more than speed, and cross-team/cross-discipline collaboration is the norm. It creates a shared understanding between humans and AI where ambiguity surfaces early. Outputs are more consistent, and easier to review and iterate on.{" "}
+          Resist it while you are <em>still exploring what &quot;done&quot; means</em>; you will spec the wrong thing precisely.
         </Text>
         <Text size='sm' className='mb-8'>
           This workflow has a higher upfront <em>“cost”</em>, in time and tokens, requires more discipline, a better domain understanding and expertise of your field of work as well as <u>knowing what you do not want</u> as much as what you do. All of this typically feels heavier at first, but pays off rapidly as complexity grows, reducing misalignment and rework.
@@ -454,16 +427,6 @@ export default function Page() {
         <Quote type="inline">
           AI as a collaborator inside a designed system
         </Quote>
-        <Alert icon='CompassIcon' intent='info'>
-          <Text>
-            <strong>Use when</strong> you have invested in evals, guardrails,
-            and a feedback loop.
-          </Text>
-          <Text>
-            <strong>Avoid when</strong> the system has not earned that trust
-            yet.
-          </Text>
-        </Alert>
         <Text>
           Agentic AI is not about giving an AI model full freedom.{" "}
           It is about designing systems in which AI can operate autonomously within clearly defined boundaries{" "}
@@ -478,8 +441,9 @@ export default function Page() {
           Rather than prompting or even delegating individual tasks, you design a system in which AI can repeatedly perform work.
         </Text>
         <Text>
-          This works well for repetitive but complex workflows, integrations across tools, data sources or services{" "}
-          and situations where process consistency (e.g., continuous documentation maintenance) matters more than individual output.
+          It earns its keep on repetitive but complex workflows, integrations across tools, data sources or services{" "}
+          and situations where process consistency (e.g., continuous documentation maintenance) matters more than individual output —{" "}
+          but only once you have <strong>invested in evals, guardrails, and a feedback loop</strong>. Without that, the <em>system has not earned that trust yet</em>, and autonomy becomes a liability.
         </Text>
         <Text size='sm' className='mb-8'>
           The problems with this workflow become evident when constraints are unclear or incomplete, human oversight{" "}
