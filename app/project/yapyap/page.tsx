@@ -20,7 +20,7 @@ const SEO: PortfolioProjectSeo = {
   description:
     'A local-first recorder built and sold as a commercial product, where the authored artifact is not the code but the environment: 25 architecture decisions, a glossary that bans synonyms, and gates strict enough that wrong work cannot merge.',
   path: '/project/yapyap',
-  openGraphTitle: 'yapyap — what a year of not writing code looks like',
+  openGraphTitle: 'yapyap — what half a year of not writing code looks like',
   openGraphDescription:
     'Case study: shipping a commercial product by designing the harness and the environment instead of the prompts.',
   demoUrl: 'https://yap-yap.app/',
@@ -34,7 +34,7 @@ export default function Page() {
       <JsonLd data={portfolioProjectJsonLdFromSeo(SEO)} />
       <Hero
         title='yapyap'
-        subtitle='What a year of not writing code looks like'
+        subtitle='What half a year of not writing code looks like'
         readTime={10}
         publishDate='Aug 30 2026'
         emoji='1F5E3'
@@ -470,8 +470,8 @@ Decision:
           Two more things this page cannot support. Speaker identification —
           the feature the whole product leans on — is not yet good enough, and
           no amount of architectural discipline was going to fix a diarisation
-          quality problem. And this is one person, one codebase, one year. It
-          is a field report, not a study.
+          quality problem. And this is one person, one codebase, half a year.
+          It is a field report, not a study.
         </Text>
         <Text>
           What I will defend: none of this worked because of prompting. It
