@@ -77,7 +77,7 @@ export default function Page() {
                   motion='none'
                   className='text-red-950 dark:text-red-50 max-w-xl'
                 >
-                  A commercial product where the thing I authored is the environment, not the code
+                  Bought, not rented. A recorder that transcribes on your machine
                 </Text>
                 <Openmoji
                   hexcode='1F5E3'
