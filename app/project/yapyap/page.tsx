@@ -77,13 +77,22 @@ export default function Page() {
           The product, briefly
         </Text>
         <Text>
-          yapyap records conversations on your own device and transcribes them
-          there — speakers separated and named, nothing uploaded. From one
-          recording you can run many saved, re-runnable views, called{' '}
-          <em>lenses</em>: a summary, the action items, whatever you write
-          yourself. It is a Tauri desktop app with a Rust core, a phone app
-          that captures when the laptop is not there, and a one-time purchase
-          rather than a subscription.
+          <Link href='https://yap-yap.app/' target='_blank'>
+            yapyap
+          </Link>{' '}
+          records conversations on your own device and transcribes them there —
+          speakers separated and named, nothing uploaded. From one recording
+          you can run many saved, re-runnable views, called{' '}
+          <Link href='https://yap-yap.app/lenses' target='_blank'>
+            <em>lenses</em>
+          </Link>
+          : a summary, the action items, whatever you write yourself. It is a
+          Tauri desktop app with a Rust core, a phone app that captures when
+          the laptop is not there, and{' '}
+          <Link href='https://yap-yap.app/pricing' target='_blank'>
+            a one-time purchase rather than a subscription
+          </Link>
+          .
         </Text>
         <Text>
           That is the whole product section, because the product is not what
@@ -91,8 +100,11 @@ export default function Page() {
           constraint I have ever handed to an agent.
         </Text>
         <Text>
-          The promise yapyap sells is <strong>provable non-upload</strong>.
-          Every network call the app makes is enumerated, and none of them may
+          The promise yapyap sells is{' '}
+          <Link href='https://yap-yap.app/local' target='_blank'>
+            <strong>provable non-upload</strong>
+          </Link>
+          . Every network call the app makes is enumerated, and none of them may
           carry recording content. A single well-meaning{' '}
           <code>fetch</code> added to the wrong module does not cause a bug. It
           makes the marketing copy a lie.
@@ -101,6 +113,11 @@ export default function Page() {
           You cannot supervise that by reading diffs. If a rule matters that
           much, it has to be enforced by something that never gets tired.
         </Text>
+      </Section>
+      <Section className='flex justify-center'>
+        <Link href='https://yap-yap.app/' target='_blank'>
+          <CallToAction>See what yapyap does</CallToAction>
+        </Link>
       </Section>
       <Section>
         <Text as='h2' variant='subheading'>
@@ -568,8 +585,11 @@ Decision:
           have no benchmark to wave at you.
         </Text>
         <Text>
-          Two more things this page cannot support. Speaker identification —
-          the feature the whole product leans on — is not yet good enough, and
+          Two more things this page cannot support.{' '}
+          <Link href='https://yap-yap.app/speakers' target='_blank'>
+            Speaker identification
+          </Link>{' '}
+          — the feature the whole product leans on — is not yet good enough, and
           no amount of architectural discipline was going to fix a diarisation
           quality problem. And this is one person, one codebase, half a year.
           It is a field report, not a study.
