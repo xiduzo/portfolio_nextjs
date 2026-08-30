@@ -49,6 +49,7 @@
     "framer-motion": "^12.35.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.577.0",
+    "mermaid": "^11.17.2",
     "motion": "^12.35.1",
     "mqtt": "^5.15.0",
     "next": "^15.5.12",
