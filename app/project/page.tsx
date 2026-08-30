@@ -59,6 +59,35 @@ export default function Page() {
         </Text>
         <ul className='mt-24 flex flex-col gap-4 list-none'>
           <li>
+            <Link href='/project/yapyap'>
+              <WobbleCard containerClassName='bg-red-300 dark:bg-red-900'>
+                <Text
+                  variant='subheading'
+                  motion='none'
+                  className='flex justify-between gap-4 text-red-950 dark:text-red-100'
+                >
+                  yapyap
+                  <Openmoji
+                    hexcode='1F5E3'
+                    size={42}
+                    className='block xl:hidden'
+                  />
+                </Text>
+                <Text
+                  motion='none'
+                  className='text-red-950 dark:text-red-50 max-w-xl'
+                >
+                  A commercial product where the thing I authored is the environment, not the code
+                </Text>
+                <Openmoji
+                  hexcode='1F5E3'
+                  size={420}
+                  className='xl:block hidden absolute right-4 top-8 -z-10'
+                />
+              </WobbleCard>
+            </Link>
+          </li>
+          <li>
             <Link href='/project/assessor-bot'>
               <WobbleCard containerClassName='bg-green-300 dark:bg-green-900'>
                 <Text

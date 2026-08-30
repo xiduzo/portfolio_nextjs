@@ -95,6 +95,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Individual projects
     {
+      url: `${baseUrl}/project/yapyap`,
+      lastModified: new Date('2026-08-30'),
+      changeFrequency: 'yearly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/project/fissa`,
       lastModified: new Date('2023-06-02'),
       changeFrequency: 'yearly',
