@@ -35,7 +35,7 @@ export default function Page() {
       <Hero
         title='yapyap'
         subtitle='What half a year of not writing code looks like'
-        readTime={10}
+        readTime={8}
         publishDate='Aug 30 2026'
         emoji='1F5E3'
         className='bg-red-300 dark:bg-red-900'
@@ -67,7 +67,9 @@ export default function Page() {
           Solo, 2026. Product, design, the Rust core, the web app, the phone
           app, the landing site, the docs — all mine. So is the skill pack the
           agents run on. The models are the one part I did not make, and the
-          one part I can replace tomorrow.
+          one part I can replace tomorrow. yapyap is closed source and sold,
+          so the code on this page is illustrative — the documents and the
+          diagrams are real.
         </Text>
       </Section>
       <Section>
@@ -193,6 +195,43 @@ flowchart TB
         </Text>
       </Section>
       <Section>
+        <Text as='h3' variant='subheading' size='sm'>
+          One name per thing
+        </Text>
+        <Text size='sm'>
+          The cheapest document in the repository is the glossary. Every
+          concept gets one name, one definition, and — the part that does the
+          work — a list of the names that mean something else here, or nothing.
+        </Text>
+        <CodeBlock
+          code={`
+\`\`\`markdown
+**Gap-fill**:
+A stage's resume contract: process only the rows whose artifact is still
+missing. It makes every stage idempotent and cheap to resume.
+_Avoid_: backfill, reconcile, sync.
+
+**Probe**:
+"Is my artifact already complete for this session?" \`true\` skips \`run\`.
+Vacuously \`true\` on a session with no turns.
+_Avoid_: check, exists, has-run.
+\`\`\`
+`}
+        />
+        <Text size='sm'>
+          Without that <code>_Avoid_</code> line, an agent that has read the
+          word <em>probe</em> nowhere writes <code>hasRun()</code> instead, and
+          it is a perfectly good function. Now there are two names for one
+          idea, and shortly afterwards there are two implementations of it.
+        </Text>
+        <Text size='sm'>
+          Naming is the cheapest enforcement I have. A glossary entry costs
+          four lines and prevents a class of duplicate work that no amount of
+          code review reliably catches, because each individual instance looks
+          correct.
+        </Text>
+      </Section>
+      <Section>
         <Text as='h2' variant='subheading'>
           An ADR is the unit of delegation
         </Text>
@@ -205,9 +244,9 @@ flowchart TB
           leave me reviewing an architecture I already rejected.
         </Text>
         <Text>
-          So the record carries the rejections, not just the choices. Every ADR
-          in yapyap has the same shape, and the load-bearing line is not the
-          decision — it is <code>Reject:</code>.
+          So the record carries the rejections, not just the choices. Most ADRs
+          in yapyap share one shape, and the line that does the most work is
+          usually not the decision — it is <code>Reject:</code>.
         </Text>
         <CodeBlock
           code={`
@@ -306,6 +345,68 @@ export const ipcSeamRule = {
 \`\`\`
 `}
         />
+      </Section>
+      <Section>
+        <Text as='h3' variant='subheading' size='sm'>
+          The one file that can leak
+        </Text>
+        <Text size='sm'>
+          The seam ratchet is a rule an agent has to obey. The non-upload
+          promise needed something stronger than obedience, so it is not a rule
+          at all — it is a single file that everything leaving the device has
+          to pass through, and a type that will not compile until someone has
+          decided.
+        </Text>
+        <Text size='sm'>
+          It denies by default at three levels. An event that is not in the
+          typed catalog cannot be exported, because it cannot be named. A name
+          missing from the allow arms is never exported. A field not listed for
+          its event is dropped. And the match is exhaustive on purpose:{' '}
+          <strong>
+            a new event does not compile until someone has decided which side
+            of the line it sits on
+          </strong>
+          .
+        </Text>
+        <CodeBlock
+          code={`
+\`\`\`rust
+// Illustrative — the shape of the seam, not the shipped file.
+
+/// Exportable events -> the fields of each that may leave. \`None\` is the
+/// deny verdict; everything in the deny arm stays on the device.
+fn per_event(name: Name) -> Option<&'static [&'static str]> {
+    let allowed: &'static [&'static str] = match name {
+        Name::AppLaunch => &[],
+        Name::RecordingSession => &["source", "liveTranscription", "markerCount"],
+        Name::InquireSearch => &["queryChars", "hasSigils", "matchCount"],
+
+        // Deny. Every chat event is about conversation content.
+        Name::ChatTurnCompleted
+        | Name::ChatConversationPersisted
+        | Name::ChatCloudConsentGranted => return None,
+        // No catch-all arm. A new variant is a compile error until
+        // someone puts it on one side or the other.
+    };
+    Some(allowed)
+}
+\`\`\`
+`}
+        />
+        <Text size='sm'>
+          Note what the allowed fields are:{' '}
+          <code>queryChars</code>, <code>matchCount</code>,{' '}
+          <code>markerCount</code>. Lengths and counts, never the thing itself.
+          No transcript text, no query text, no speaker names, no file paths.
+          Content never qualifies, and it never qualifies in one place rather
+          than in three hundred call sites.
+        </Text>
+        <Text size='sm'>
+          That is the property I was actually buying. Reviewing a telemetry
+          change is reviewing a diff of one file — which is a review I can
+          still do myself, on a codebase I no longer read line by line. The
+          thing that never gets tired turned out to be the compiler.
+        </Text>
       </Section>
       <Section>
         <Text as='h2' variant='subheading'>
